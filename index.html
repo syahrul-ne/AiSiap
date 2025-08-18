@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI - SYAHRUL27</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/github-dark.min.css">
+    <style>
+        :root {
+            --primary-bg: #0a0a12;
+            --secondary-bg: #161622;
+            --text-color: #f0f0f0;
+            --ai-bubble: #252538;
+            --user-bubble: #3a3a4a;
+            --accent-color: #5ea8ff;
+            --accent-hover: #4d96e6;
+            --mint-green: #7fffd4;
+            --input-bg: #252538;
+            --code-bg: #1a1a2a;
+            --code-border: rgba(255, 255, 255, 0.1);
+            --shadow-color: rgba(0, 0, 0, 0.3);
+            --glass-effect: rgba(255, 255, 255, 0.05);
+            --premium-gold: #ffd700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(94, 168, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(127, 255, 212, 0.1) 0%, transparent 50%);
+        }
+
+        .header {
+            background-color: var(--secondary-bg);
+            padding: 1.2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--glass-effect);
+            box-shadow: 0 2px 15px var(--shadow-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 10;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            color: var(--text-color);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            background: linear-gradient(90deg, var(--accent-color), var(--mint-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+        }
+
+        .header h1::after {
+            content: 'KazzHTML☯︎';
+            position: absolute;
+            top: -20px;
+            right: -40px;
+            font-size: 0.6rem;
+            color: var(--premium-gold);
+            font-weight: bold;
+            background: rgba(255, 215, 0, 0.1);
+            padding: 2px 6px;
+            border-radius: 10px;
+            border: 1px solid var(--premium-gold);
+        }
+
+        .logo-container {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            filter: drop-shadow(0 0 5px rgba(94, 168, 255, 0.3));
+        }
+
+        .tav-logo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .tav-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: dash 3s linear forwards;
+        }
+
+        @keyframes dash {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(3deg); }
+        }
+
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            background-color: var(--primary-bg);
+            position: relative;
+        }
+
+        .welcome-message {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin: auto;
+            padding: 2rem;
+            max-width: 500px;
+            animation: fadeIn 1s ease;
+        }
+
+        .welcome-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent-color), var(--mint-green));
+            -webkit-mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20,20 L80,20 M50,20 L50,80 M30,80 L50,20 L70,80 M40,60 L60,60 M80,20 L50,80 L20,20' stroke='black' stroke-width='8' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20,20 L80,20 M50,20 L50,80 M30,80 L50,20 L70,80 M40,60 L60,60 M80,20 L50,80 L20,20' stroke='black' stroke-width='8' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .welcome-message h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        .welcome-message p {
+            color: #aaa;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 1rem 1.2rem;
+            border-radius: 1.2rem;
+            line-height: 1.5;
+            position: relative;
+            animation: fadeIn 0.4s ease;
+            box-shadow: 0 2px 8px var(--shadow-color);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid var(--glass-effect);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .ai-message {
+            align-self: flex-start;
+            background-color: var(--ai-bubble);
+            border-bottom-left-radius: 0.3rem;
+        }
+
+        .user-message {
+            align-self: flex-end;
+            background-color: var(--user-bubble);
+            border-bottom-right-radius: 0.3rem;
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+            text-align: right;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .ai-name {
+            color: var(--mint-green);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .ai-name::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--mint-green);
+        }
+
+        .user-name {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-align: right;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.5rem;
+        }
+        
+        .user-name::after {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+        }
+
+        .input-area {
+            display: flex;
+            padding: 1.2rem;
+            background-color: var(--secondary-bg);
+            border-top: 1px solid var(--glass-effect);
+            gap: 0.8rem;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .input-area::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(94, 168, 255, 0.3), transparent);
+        }
+
+        .message-input {
+            flex: 1;
+            padding: 0.9rem 1.2rem;
+            border-radius: 2rem;
+            border: none;
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            outline: none;
+            font-size: 1rem;
+            border: 1px solid var(--glass-effect);
+            transition: all 0.3s ease;
+        }
+
+        .message-input:focus {
+            box-shadow: 0 0 0 2px var(--accent-color);
+            border-color: transparent;
+        }
+
+        .send-button, .upload-button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 3.2rem;
+            height: 3.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(94, 168, 255, 0.2);
+        }
+
+        .upload-button {
+            background-color: var(--mint-green);
+            color: #000;
+            box-shadow: 0 2px 10px rgba(127, 255, 212, 0.2);
+        }
+
+        .send-button:hover, .upload-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(94, 168, 255, 0.3);
+        }
+
+        .upload-button:hover {
+            box-shadow: 0 4px 15px rgba(127, 255, 212, 0.3);
+        }
+
+        .send-button:active, .upload-button:active {
+            transform: translateY(0);
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        .typing-indicator {
+            display: inline-flex;
+            gap: 0.4rem;
+            align-items: center;
+            padding: 0.8rem 1.2rem;
+            background-color: var(--ai-bubble);
+            border-radius: 1.2rem;
+            align-self: flex-start;
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--glass-effect);
+        }
+
+        .typing-dot {
+            width: 0.6rem;
+            height: 0.6rem;
+            background-color: var(--mint-green);
+            border-radius: 50%;
+            animation: typingAnimation 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typingAnimation {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-0.3rem); }
+        }
+
+        .markdown-content {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .markdown-content h1, 
+        .markdown-content h2, 
+        .markdown-content h3, 
+        .markdown-content h4, 
+        .markdown-content h5, 
+        .markdown-content h6 {
+            margin: 0.8rem 0;
+            color: var(--mint-green);
+        }
+
+        .markdown-content p {
+            margin: 0.8rem 0;
+            line-height: 1.6;
+        }
+
+        .markdown-content ul, 
+        .markdown-content ol {
+            margin: 0.8rem 0;
+            padding-left: 1.8rem;
+        }
+
+        .markdown-content li {
+            margin: 0.4rem 0;
+        }
+
+        .markdown-content strong {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .markdown-content em {
+            color: var(--mint-green);
+            font-style: italic;
+        }
+
+        .markdown-content a {
+            color: var(--accent-color);
+            text-decoration: none;
+            border-bottom: 1px solid var(--accent-color);
+            transition: all 0.2s;
+        }
+
+        .markdown-content a:hover {
+            color: var(--mint-green);
+            border-bottom-color: var(--mint-green);
+        }
+
+        .markdown-content blockquote {
+            border-left: 3px solid var(--accent-color);
+            padding-left: 1.2rem;
+            margin: 1rem 0;
+            color: #aaa;
+            font-style: italic;
+        }
+
+        .code-block-container {
+            position: relative;
+            margin: 1rem 0;
+            border-radius: 0.6rem;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .code-block-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--code-bg);
+            padding: 0.5rem 0.8rem;
+            border-top-left-radius: 0.6rem;
+            border-top-right-radius: 0.6rem;
+            border: 1px solid var(--code-border);
+            border-bottom: none;
+        }
+
+        .code-block-language {
+            font-size: 0.8rem;
+            color: var(--mint-green);
+            font-family: monospace;
+            text-transform: uppercase;
+        }
+
+        .code-block-copy {
+            background-color: var(--secondary-bg);
+            color: var(--text-color);
+            border: none;
+            border-radius: 0.4rem;
+            padding: 0.3rem 0.6rem;
+            font-size: 0.7rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.3s ease;
+        }
+
+        .code-block-copy:hover {
+            background-color: var(--accent-color);
+            color: #000;
+        }
+
+        .code-block-copy.copied {
+            background-color: var(--mint-green);
+            color: #000;
+        }
+
+        .code-block {
+            background-color: var(--code-bg);
+            padding: 1.2rem;
+            border: 1px solid var(--code-border);
+            border-bottom-left-radius: 0.6rem;
+            border-bottom-right-radius: 0.6rem;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .inline-code {
+            background-color: var(--code-bg);
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.4rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            border: 1px solid var(--code-border);
+            color: var(--mint-green);
+        }
+
+        @media (max-width: 768px) {
+            .message {
+                max-width: 90%;
+            }
+            
+            .header {
+                padding: 1rem;
+            }
+            
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            
+            .chat-container {
+                padding: 1rem;
+            }
+            
+            .input-area {
+                padding: 1rem;
+            }
+            
+            .message-input {
+                padding: 0.8rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo-container">
+            <svg class="tav-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path class="tav-path" d="M20,20 L80,20 M50,20 L50,80" stroke="#6bb9ff" stroke-width="8" fill="none"/>
+                <path class="tav-path" d="M30,80 L50,20 L70,80 M40,60 L60,60" stroke="#6bb9ff" stroke-width="8" fill="none"/>
+                <path class="tav-path" d="M80,20 L50,80 L20,20" stroke="#6bb9ff" stroke-width="8" fill="none"/>
+                <text x="50" y="95" font-size="12" text-anchor="middle" fill="#6bb9ff" font-family="Arial">SMKN2</text>
+            </svg>
+        </div>
+        <h1>AI - SYAHRUL27</h1>
+    </div>
+    
+    <div class="chat-container" id="chat-container">
+        <div class="welcome-message">
+            <div class="welcome-logo"></div>
+            <h2>Welcome to AI - SYAHRUL27</h2>
+            <p>Dev  : Syahrul27☯︎</p>
+            <p>Kelas: XI-TKR</p>
+            <P>Nama : Syahrul</P>
+        </div>
+    </div>
+
+    <div class="input-area">
+        <button class="upload-button" id="upload-button" title="Upload Image">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M4.502 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/>
+                <path d="M14.002 13a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2V5A2 2 0 0 1 2 3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-1.17 1.821l-.865-.433A1 1 0 0 0 12 13.998V5a1 1 0 0 0-1-1h-10a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h10a1 1 0 0 0 .832-.375l.415-.625z"/>
+                <path d="M8.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/>
+            </svg>
+        </button>
+        <input type="file" id="file-input" accept="image/*">
+        <input type="text" class="message-input" id="message-input" placeholder="Type your message..." autocomplete="off">
+        <button class="send-button" id="send-button">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576 6.636 10.07Zm6.787-8.201L1.591 6.602l4.339 2.76 7.494-7.493Z"/>
+            </svg>
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/languages/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/languages/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/languages/html.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/languages/css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/languages/json.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/languages/bash.min.js"></script>
+    <script>
+        const Aiprompt = "Kamu adalah Premium AI -  SYAHRUL27, asisten AI canggih dengan kemampuan premium. Berikan jawaban yang informatif, detail, dan profesional dengan sentuhan personal. Gunakan bahasa yang jelas dan terstruktur dengan baik. Jika pengguna mengirim gambar, analisis dengan teliti dan berikan penjelasan komprehensif.";
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatContainer = document.getElementById('chat-container');
+            const messageInput = document.getElementById('message-input');
+            const sendButton = document.getElementById('send-button');
+            const uploadButton = document.getElementById('upload-button');
+            const fileInput = document.getElementById('file-input');
+            
+            marked.setOptions({
+                breaks: true,
+                highlight: function(code, lang) {
+                    const language = hljs.getLanguage(lang) ? lang : 'plaintext';
+                    return hljs.highlight(code, { language }).value;
+                }
+            });
+            
+            function initializeChat() {
+                const welcomeMessage = document.querySelector('.welcome-message');
+                if (welcomeMessage) {
+                    setTimeout(() => {
+                        welcomeMessage.style.opacity = '0';
+                        setTimeout(() => {
+                            welcomeMessage.remove();
+                            addMessage('ai', 'Selamat datang di **AI - SYAHRUL27**! ✨\n\nSaya asisten canggih yang diciptakan KazzHTML☯︎ Gunakan Dengan Bijak Friend:\n- Informasi tentang Syahrul \n- Bantuan teknis pemrograman\n- Tentang informatika\n- Dan banyak lagi!\n\nApa yang bisa saya bantu hari ini?');
+                        }, 300);
+                    }, 3000);
+                }
+            }
+            
+            initializeChat();
+            
+            sendButton.addEventListener('click', sendMessage);
+            
+            messageInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            uploadButton.addEventListener('click', function() {
+                fileInput.click();
+            });
+            
+            fileInput.addEventListener('change', function(e) {
+                if (e.target.files.length > 0) {
+                    uploadImage(e.target.files[0]);
+                }
+            });
+            
+            function sendMessage() {
+                const message = messageInput.value.trim();
+                if (message) {
+                    addMessage('user', message);
+                    messageInput.value = '';
+                    
+                    showTypingIndicator();
+                    callAI(message);
+                }
+            }
+            
+            function addMessage(sender, content) {
+                const messageDiv = document.createElement('div');
+                const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                
+                let processedContent = content;
+                if (sender === 'ai') {
+                    processedContent = marked.parse(content);
+                } else {
+                    processedContent = escapeHtml(content);
+                }
+                
+                if (sender === 'ai') {
+                    messageDiv.className = 'message ai-message';
+                    messageDiv.innerHTML = `
+                        <div class="ai-name">AI - SYAHRUL27</div>
+                        <div class="markdown-content">${processedContent}</div>
+                        <div class="message-time">${time}</div>
+                    `;
+                } else {
+                    messageDiv.className = 'message user-message';
+                    messageDiv.innerHTML = `
+                        <div class="user-name">Anda</div>
+                        <div>${processedContent}</div>
+                        <div class="message-time">${time}</div>
+                    `;
+                }
+                
+                removeTypingIndicator();
+                chatContainer.appendChild(messageDiv);
+                
+                if (sender === 'ai') {
+                    processCodeBlocks(messageDiv);
+                }
+                
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+            
+            function escapeHtml(unsafe) {
+                return unsafe
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;");
+            }
+            
+            function showTypingIndicator() {
+                const typingIndicator = document.createElement('div');
+                typingIndicator.className = 'typing-indicator';
+                typingIndicator.innerHTML = `
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                `;
+                chatContainer.appendChild(typingIndicator);
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+            
+            function removeTypingIndicator() {
+                const typingIndicators = document.querySelectorAll('.typing-indicator');
+                typingIndicators.forEach(indicator => indicator.remove());
+            }
+            
+            function processCodeBlocks(messageDiv) {
+                const codeBlocks = messageDiv.querySelectorAll('pre code');
+                codeBlocks.forEach((codeBlock) => {
+                    const pre = codeBlock.parentElement;
+                    const container = document.createElement('div');
+                    container.className = 'code-block-container';
+                    
+                    let language = 'plaintext';
+                    if (codeBlock.className) {
+                        const langMatch = codeBlock.className.match(/language-(\w+)/);
+                        if (langMatch) {
+                            language = langMatch[1];
+                        }
+                    }
+                    
+                    const header = document.createElement('div');
+                    header.className = 'code-block-header';
+                    header.innerHTML = `
+                        <span class="code-block-language">${language}</span>
+                        <button class="code-block-copy">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            Copy
+                        </button>
+                    `;
+                    
+                    pre.parentNode.insertBefore(container, pre);
+                    container.appendChild(header);
+                    container.appendChild(pre);
+                    
+                    const copyButton = container.querySelector('.code-block-copy');
+                    copyButton.addEventListener('click', function() {
+                        navigator.clipboard.writeText(codeBlock.textContent).then(() => {
+                            copyButton.innerHTML = `
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                Copied!
+                            `;
+                            copyButton.classList.add('copied');
+                            setTimeout(() => {
+                                copyButton.innerHTML = `
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                    </svg>
+                                    Copy
+                                `;
+                                copyButton.classList.remove('copied');
+                            }, 2000);
+                        });
+                    });
+                    
+                    pre.className = 'code-block';
+                    hljs.highlightElement(codeBlock);
+                });
+                
+                const inlineCodeElements = messageDiv.querySelectorAll('code:not(pre code)');
+                inlineCodeElements.forEach((codeElement) => {
+                    const span = document.createElement('span');
+                    span.className = 'inline-code';
+                    span.textContent = codeElement.textContent;
+                    codeElement.parentNode.replaceChild(span, codeElement);
+                });
+            }
+            
+            function callAI(message, imageUrl = null) {
+                let apiUrl = `https://fastrestapis.fasturl.link/aillm/gpt-4o?ask=${encodeURIComponent(message)}&style=${Aiprompt}&sessionId=premium_tav`;
+                
+                if (imageUrl) {
+                    apiUrl += `&imageUrl=${encodeURIComponent(imageUrl)}`;
+                }
+                
+                fetch(apiUrl)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.status === 200) {
+                            addMessage('ai', data.result);
+                        } else {
+                            addMessage('ai', "Maaf, terjadi kesalahan dalam memproses permintaan Anda. Silakan coba lagi nanti.");
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        addMessage('ai', "Maaf, saya mengalami masalah koneksi. Silakan periksa koneksi internet Anda dan coba lagi.");
+                    });
+            }
+            
+            function uploadImage(file) {
+                addMessage('user', '[Mengunggah gambar premium...]');
+                
+                const formData = new FormData();
+                formData.append('fileToUpload', file);
+                formData.append('reqtype', 'fileupload');
+                formData.append('userhash', '');
+                
+                fetch('https://catbox.moe/user/api.php', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.text())
+                .then(imageUrl => {
+                    const messages = document.querySelectorAll('.message');
+                    messages[messages.length - 1].remove();
+                    
+                    const messageDiv = document.createElement('div');
+                    messageDiv.className = 'message user-message';
+                    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                    messageDiv.innerHTML = `
+                        <div class="user-name">You</div>
+                        <div class="image-container">
+                            <img src="${imageUrl}" alt="Uploaded premium image">
+                            <div class="image-caption">Gambar Premium</div>
+                        </div>
+                        <div class="message-time">${time}</div>
+                    `;
+                    chatContainer.appendChild(messageDiv);
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                    
+                    showTypingIndicator();
+                    callAI("Analisis gambar premium ini secara detail", imageUrl);
+                })
+                .catch(error => {
+                    console.error('Upload error:', error);
+                    addMessage('ai', "Maaf, saya tidak bisa mengunggah gambar premium Anda. Silakan coba lagi.");
+                });
+            }
+        });
+    </script>
+</body>
+</html>
